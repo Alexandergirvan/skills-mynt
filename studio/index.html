@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Skills – studio</title>
+    <script>addEventListener('hashchange', () => location.reload()); /* t.ex. #studio → #studio-v3 */</script>
+    <meta name="claude:search" content="Studiovy i 16:9 med ett snurrande 3D-mynt i neon framför en rörlig cyberrymd. Mynten snurrar med mellanslag eller med knappen Snurra på pekskärm. Svarta kanter runt en mörkblå bild med cyan och orange neon." />
+    <script type="module" crossorigin src="../assets/studio-BdMlqCfl.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/coinMorph-Co8GtXFp.js">
+    <link rel="stylesheet" crossorigin href="../assets/coinMorph-_ksRaG81.css">
+    <link rel="stylesheet" crossorigin href="../assets/studio-BrncKazo.css">
+  </head>
+  <body class="studio">
+    <!-- 16:9-bild som alltid behåller sin komposition; resten av fönstret fylls med letterbox-färg. -->
+    <div class="letterbox">
+      <div class="frame" id="frame">
+        <div class="frame-bg" id="frame-bg"></div>
+        <canvas id="coin-canvas" aria-label="Skills-myntet" role="img"></canvas>
+      </div>
+    </div>
+
+    <!-- Bara på pekskärm (t.ex. iPad). Produktionsdatorn med mus och tangentbord visar den aldrig. -->
+    <button class="btn btn-primary studio-spin" id="studio-spin" type="button" hidden>Snurra</button>
+
+    <div class="overlay" id="loading" role="status">
+      <div class="status-panel">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">Laddar myntet …</p>
+      </div>
+    </div>
+
+    <div class="overlay overlay-solid" id="error" hidden role="alert">
+      <div class="status-panel">
+        <h2 class="error-title">Myntet kunde inte visas</h2>
+        <p id="error-text"></p>
+        <button class="btn btn-primary" id="retry" type="button">Försök igen</button>
+        <p class="small">eller tryck <kbd>Enter</kbd></p>
+      </div>
+    </div>
+
+    <div class="help" id="help" hidden>
+      <h2>Studiovy – kortkommandon</h2>
+      <dl>
+        <dt><kbd>Mellanslag</kbd></dt>
+        <dd id="help-space">Snurra</dd>
+        <dt><kbd>R</kbd></dt>
+        <dd>Återställ</dd>
+        <dt><kbd>F</kbd></dt>
+        <dd>Helskärm på/av (reserv: webbläsarens helskärmskommando, t.ex. F11)</dd>
+        <dt><kbd>H</kbd></dt>
+        <dd>Visa/dölj den här hjälpen</dd>
+      </dl>
+      <h3>Snurra med bestämt utfall</h3>
+      <dl id="help-types"></dl>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="dev-badge studio-test-badge" id="test-badge" hidden></div>
+
+  </body>
+</html>

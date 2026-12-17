@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Skills – snurra myntet</title>
+    <meta name="claude:search" content="Ett snurrande 3D-mynt med neonmotiv framför en rörlig cyberrymd. Man drar i myntet eller trycker på Snurra och väljer singla slant, krona eller klave. Mörkblå bakgrund med cyan och orange neon. Kan också visas som studiovy i 16:9." />
+    <!--
+      Startvy: VITE_START_VIEW i .env (interaktiv) eller .env.delning (studio).
+      #studio eller #interaktiv i adressen väljer vy, eftersom ?-parametrar inte går
+      igenom i en delad länk. En ny #-del laddar om sidan.
+    -->
+    <script>
+      const startView = 'studio';
+      const wanted = location.hash.toLowerCase();
+      if (/\bstudio\b/.test(wanted) || (startView === 'studio' && !/\binteraktiv\b/.test(wanted))) {
+        location.replace('studio/index.html' + location.hash);
+      }
+      addEventListener('hashchange', () => location.reload());
+    </script>
+    <script type="module" crossorigin src="./assets/main-DTswiPYl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/coinMorph-Co8GtXFp.js">
+    <link rel="stylesheet" crossorigin href="./assets/coinMorph-_ksRaG81.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CjJUhW4v.css">
+  </head>
+  <body class="interactive">
+    <div class="page-bg" id="page-bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <!-- Logotypen sätts från theme.graphics.logo (dold när den saknas). -->
+      <div class="logo" id="logo"></div>
+      <div class="dev-badge test-badge" id="test-badge" role="note" hidden></div>
+    </header>
+
+    <main class="layout">
+      <h1 class="visually-hidden">Skills – snurra myntet</h1>
+
+      <div class="coin-area" id="coin-area">
+        <canvas id="coin-canvas" aria-hidden="true"></canvas>
+        <div
+          class="coin-focus"
+          id="coin-focus"
+          tabindex="0"
+          role="img"
+          aria-roledescription="interaktivt mynt"
+          aria-label="Skills-myntet, framsidan visas"
+          aria-describedby="keyboard-hint"
+        ></div>
+        <div class="coin-status" id="coin-status" role="status">
+          <div class="status-panel" id="loading-panel">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="loading-text">Laddar myntet …</p>
+          </div>
+          <div class="status-panel" id="error-panel" hidden>
+            <h2 class="error-title">Myntet kunde inte visas</h2>
+            <p id="error-text"></p>
+            <button class="btn btn-secondary" id="retry" type="button">Försök igen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="spin" type="button">Snurra</button>
+        <button class="btn btn-secondary" id="reset" type="button">Återställ</button>
+      </div>
+
+      <fieldset class="spin-types" id="spin-types">
+        <legend class="visually-hidden">Hur ska myntet landa?</legend>
+        <!-- Fylls från config.spin.landings i src/config.ts -->
+      </fieldset>
+
+      <!-- Bara för skärmläsare: beskrivning av myntets tangenter. -->
+      <p class="visually-hidden" id="keyboard-hint">
+        Dra i myntet för att vrida det. Piltangenterna vänder myntet, Enter snurrar och Escape återställer.
+      </p>
+      <div class="visually-hidden" id="live" aria-live="polite"></div>
+    </main>
+
+  </body>
+</html>
